@@ -1,8 +1,77 @@
 {
-  "generatedAt": "2026-12-29T01:04:24.267504+00:00",
+  "generatedAt": "2026-12-29T02:24:22.753272+00:00",
   "owner": "hsh3167",
   "repository": "hsh3167/3d-model-showcase",
   "models": [
+    {
+      "id": "gh-friday-rev-l",
+      "title": "FRIDAY Humanoid-AMR Robot (Rev L)",
+      "subtitle": "보기 링크 휠 베이스 · 5축 허리 · 양팔 · 하이브리드 핸드 역설계",
+      "category": "robotics",
+      "source": "github",
+      "repo": "holiday",
+      "format": "JS → GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "Holiday Robotics FRIDAY 로봇을 공개 자료 기반으로 역설계한 Rev L 전신 3D 모델. 좌우 보기 링크 구동 휠/캐스터 현가, 배터리 팩, 5축 허리 링키지, 양팔 및 20자유도 하이브리드 핸드까지 전체 기구를 포함합니다.",
+      "tags": [
+        "FRIDAY",
+        "Humanoid",
+        "AMR",
+        "Bogie Link",
+        "Rev L"
+      ],
+      "liveSimUrl": "https://hsh3167.github.io/holiday/dist/",
+      "sourceUrl": "https://github.com/hsh3167/holiday",
+      "modelUrl": "models/github/gh-friday-rev-l.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/gh-friday-rev-l.jpg",
+      "stats": {
+        "meshes": 1809,
+        "triangles": 134028,
+        "bounds": [
+          0.669,
+          0.67,
+          1.766
+        ],
+        "animations": [],
+        "fileSizeBytes": 4460556
+      }
+    },
+    {
+      "id": "gh-friday-hand",
+      "title": "FRIDAY 20-DOF Hybrid Robotic Hand",
+      "subtitle": "유압 굽힘 + 전동 벌림 하이브리드 로봇 핸드 모듈",
+      "category": "robotics",
+      "source": "github",
+      "repo": "holiday",
+      "format": "JS → GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "FRIDAY 역설계 워크벤치의 20자유도 하이브리드 핸드 상세 모델. 각 손가락 관절의 유압 굽힘 실린더, 스프링 복귀, 전동 벌림 구동부 구성을 3D로 정밀 확인할 수 있습니다.",
+      "tags": [
+        "FRIDAY",
+        "Robotic Hand",
+        "20-DOF",
+        "Hybrid Actuator"
+      ],
+      "liveSimUrl": "https://hsh3167.github.io/holiday/dist/",
+      "sourceUrl": "https://github.com/hsh3167/holiday/blob/main/dist/hand-geometry.js",
+      "modelUrl": "models/github/gh-friday-hand.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/gh-friday-hand.jpg",
+      "stats": {
+        "meshes": 186,
+        "triangles": 33544,
+        "bounds": [
+          0.087,
+          0.135,
+          0.143
+        ],
+        "animations": [],
+        "fileSizeBytes": 1016356
+      }
+    },
     {
       "id": "gh-cruze-r10",
       "title": "Chevrolet Cruze 1.4T (R10)",
@@ -804,6 +873,22 @@
     }
   ],
   "simulations": [
+    {
+      "id": "sim-friday",
+      "title": "FRIDAY 역설계 워크벤치 · Rev L",
+      "category": "robotics",
+      "repo": "holiday",
+      "url": "https://hsh3167.github.io/holiday/dist/",
+      "repoUrl": "https://github.com/hsh3167/holiday",
+      "description": "FRIDAY 휴머노이드-AMR의 보기 링크 현가, 허리 5축 기구학, 배터리, 벨트, 20자유도 하이브리드 핸드 및 카메라 시야를 실시간 제어·계산하는 WebGL 2 워크벤치.",
+      "thumbnail": "assets/thumbnails/gh-friday-rev-l.jpg",
+      "tags": [
+        "FRIDAY",
+        "Rev L",
+        "WebGL 2",
+        "Bogie & Hand"
+      ]
+    },
     {
       "id": "sim-cruze",
       "title": "Cruze 1.4T Mechanical Lab",
