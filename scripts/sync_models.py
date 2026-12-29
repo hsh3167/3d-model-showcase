@@ -277,7 +277,21 @@ def process_all(only_ids=None, force=False):
                     # GitHub source
                     repo = spec["repo"]
                     repo_path = spec["repoPath"]
-                    if convert_from == "step":
+                    if convert_from == "procedural-js":
+                        out_glb_rel = f"models/github/{mid}.glb"
+                        out_glb = ROOT / out_glb_rel
+                        if not out_glb.exists():
+                            raise RuntimeError(f"Procedural GLB {out_glb_rel} not found; export it first.")
+                        if not force and thumb_path.exists() and mid in existing_map:
+                            print("  -> Already built (use --force to re-render thumbnail)")
+                            entry = {**existing_map[mid], **spec, "modelUrl": out_glb_rel, "thumbnail": thumb_rel}
+                            catalog_models.append(entry)
+                            continue
+                        run_blender_helper("thumb", out_glb, thumb_path, meta_path)
+                        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                        model_url = out_glb_rel
+                        fallback_url = None
+                    elif convert_from == "step":
                         out_glb_rel = f"models/github/{mid}.glb"
                         out_glb = ROOT / out_glb_rel
                         if not force and out_glb.exists() and thumb_path.exists() and mid in existing_map:
