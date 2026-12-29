@@ -1,134 +1,271 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Google Sheets API Quickstart</title>
-    <meta charset="utf-8" />
-  </head>
-  <body>
-    <p>Google Sheets API Quickstart</p>
-
-    <!--Add buttons to initiate auth sequence and sign out-->
-    <button id="authorize_button" style="display: none;">Authorize</button>
-    <button id="signout_button" style="display: none;">Sign Out</button>
-
-    <pre id="content" style="white-space: pre-wrap;"></pre>
-
-    <script type="text/javascript">
-      // Client ID and API key from the Developer Console
-      var CLIENT_ID = '939982240934-4n2d3p8tlu3hvtvltet31rb2i1vsbj8o.apps.googleusercontent.com';
-      var API_KEY = 'AIzaSyCxszvPT_Pt6mEfvPX0FY11ybsfOgVerKA'
-
-      // Array of API discovery doc URLs for APIs used by the quickstart
-      var DISCOVERY_DOCS = ["https://sheets.googleapis.com/$discovery/rest?version=v4"];
-
-      // Authorization scopes required by the API; multiple scopes can be
-      // included, separated by spaces.
-      var SCOPES = "https://www.googleapis.com/auth/spreadsheets.readonly";
-
-      var authorizeButton = document.getElementById('authorize_button');
-      var signoutButton = document.getElementById('signout_button');
-
-      /**
-       *  On load, called to load the auth2 library and API client library.
-       */
-      function handleClientLoad() {
-        gapi.load('client:auth2', initClient);
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Model Showcase — HSH Engineering &amp; Mechanism Archive</title>
+  <meta name="description" content="GitHub와 Google Drive에 흩어져 있는 3D CAD, 로봇/AMR 어셈블리, Mechanomancer 기구 메커니즘 모델 및 인터랙티브 3D 웹 시뮬레이션을 한곳에서 감상하는 Three.js 쇼케이스." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171b22'/%3E%3Cpath d='M16 6L7 11v10l9 5 9-5V11l-9-5zm0 20V16m9-5l-9 5-9-5' fill='none' stroke='%23d99b43' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/addons/"
       }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#models" class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/>
+            <path d="M12 22V12"/>
+            <path d="M21 7 12 12 3 7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">3D Model Showcase</span>
+          <span class="brand-sub">hsh3167 · GitHub + Drive Archive</span>
+        </span>
+      </a>
 
-      /**
-       *  Initializes the API client library and sets up sign-in state
-       *  listeners.
-       */
-      function initClient() {
-        gapi.client.init({
-          apiKey: API_KEY,
-          clientId: CLIENT_ID,
-          discoveryDocs: DISCOVERY_DOCS,
-          scope: SCOPES
-        }).then(function () {
-          // Listen for sign-in state changes.
-          gapi.auth2.getAuthInstance().isSignedIn.listen(updateSigninStatus);
+      <nav class="nav-tabs" aria-label="메인 섹션 전환">
+        <button type="button" class="nav-tab active" data-view="models" id="nav-models">
+          <span>3D 모델 갤러리</span>
+          <span class="count-chip" id="nav-models-count">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="sims" id="nav-sims">
+          <span>라이브 3D 시뮬레이션</span>
+          <span class="count-chip" id="nav-sims-count">0</span>
+        </button>
+      </nav>
 
-          // Handle the initial sign-in state.
-          updateSigninStatus(gapi.auth2.getAuthInstance().isSignedIn.get());
-          authorizeButton.onclick = handleAuthClick;
-          signoutButton.onclick = handleSignoutClick;
-        }, function(error) {
-          appendPre(JSON.stringify(error, null, 2));
-        });
-      }
+      <div class="topbar-actions">
+        <input type="file" id="local-file-input" accept=".glb,.gltf,.stl,.obj" hidden />
+        <button type="button" class="btn" id="open-local-btn" title="내 PC의 .glb/.stl/.obj 파일을 바로 3D로 확인">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>로컬 3D 열기</span>
+        </button>
+        <a href="https://github.com/hsh3167/3d-model-showcase" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="repo-link-top">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
 
-      /**
-       *  Called when the signed in status changes, to update the UI
-       *  appropriately. After a sign-in, the API is called.
-       */
-      function updateSigninStatus(isSignedIn) {
-        if (isSignedIn) {
-          authorizeButton.style.display = 'none';
-          signoutButton.style.display = 'block';
-          listMajors();
-        } else {
-          authorizeButton.style.display = 'block';
-          signoutButton.style.display = 'none';
-        }
-      }
+  <main class="main-wrap">
+    <!-- 3D Models View -->
+    <section id="view-models" class="view-section">
+      <div class="page-header">
+        <div class="page-header-copy">
+          <h1>3D 모델링 아카이브 &amp; 스튜디오 뷰어</h1>
+          <p>GitHub 저장소의 CAD·로봇 어셈블리와 Google Drive의 Mechanomancer Blender·STEP 모델을 웹용 GLB로 통합해 실시간 360° 인터랙티브 뷰어로 탐색합니다.</p>
+        </div>
+        <div class="archive-metrics" aria-label="아카이브 통계">
+          <div class="metric-item">
+            <span class="metric-val" id="metric-total">--</span>
+            <span class="metric-label">전체 모델</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-val" id="metric-github">--</span>
+            <span class="metric-label">GitHub</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-val" id="metric-drive">--</span>
+            <span class="metric-label">Google Drive</span>
+          </div>
+        </div>
+      </div>
 
-      /**
-       *  Sign in the user upon button click.
-       */
-      function handleAuthClick(event) {
-        gapi.auth2.getAuthInstance().signIn();
-      }
+      <!-- Interactive Studio Stage -->
+      <div class="studio-stage" id="studio-stage">
+        <div class="viewport-shell" id="viewport-shell">
+          <div class="viewport-hud-top">
+            <div class="hud-pill" id="hud-status">
+              <span id="hud-model-index">01 / 22</span>
+              <span>·</span>
+              <span id="hud-camera-label">드래그 회전 · 휠 확대 · 더블클릭 초기화</span>
+            </div>
+            <div class="hud-nav-group">
+              <button type="button" class="hud-icon-btn" id="btn-prev-model" title="이전 모델 (←)" aria-label="이전 모델">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="hud-icon-btn" id="btn-next-model" title="다음 모델 (→)" aria-label="다음 모델">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <button type="button" class="hud-icon-btn" id="btn-screenshot" title="현재 뷰 PNG 저장" aria-label="스크린샷 저장">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </button>
+              <button type="button" class="hud-icon-btn" id="btn-fullscreen" title="전체화면 전환" aria-label="전체화면 전환">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
 
-      /**
-       *  Sign out the user upon button click.
-       */
-      function handleSignoutClick(event) {
-        gapi.auth2.getAuthInstance().signOut();
-      }
+          <div id="viewer-canvas-wrap" aria-label="3D 모델 인터랙티브 뷰포트"></div>
 
-      /**
-       * Append a pre element to the body containing the given message
-       * as its text node. Used to display the results of the API call.
-       *
-       * @param {string} message Text to be placed in pre element.
-       */
-      function appendPre(message) {
-        var pre = document.getElementById('content');
-        var textContent = document.createTextNode(message + '\n');
-        pre.appendChild(textContent);
-      }
+          <div class="viewer-loading" id="viewer-loading">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loading-text">3D 모델 불러오는 중...</div>
+            <div class="progress-track"><div class="progress-bar" id="loading-progress"></div></div>
+          </div>
 
-      /**
-       * Print the names and majors of students in a sample spreadsheet:
-       * https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit
-       */
-      function listMajors() {
-        gapi.client.sheets.spreadsheets.values.get({
-          spreadsheetId: '1USM-2oBbVSBCYzj8HIKWNLV1KpohIy0M8616OMHtS0E',
-          range: 'Class!A1:A50'
-        }).then((response) => {
-  var range = response.result;
-          if (range.values.length > 0) {
-            appendPre('Name, Major:');
-            for (i = 0; i < range.values.length; i++) {
-              var row = range.values[i];
-              // Print columns A and E, which correspond to indices 0 and 4.
-              appendPre(row[0] + ', ' + row[4]);
-            }
-          } else {
-            appendPre('No data found.');
-          }
-        }, function(response) {
-          appendPre('Error: ' + response.result.error.message);
-        });
-      }
+          <div class="viewer-error" id="viewer-error" hidden>
+            <strong>모델을 불러오지 못했습니다</strong>
+            <p id="viewer-error-msg">네트워크 상태를 확인하거나 원본 링크에서 직접 확인해 주세요.</p>
+            <button type="button" class="btn btn-primary" id="btn-retry-load">다시 시도</button>
+          </div>
 
-    </script>
+          <div class="viewport-controls">
+            <div class="ctrl-group" role="group" aria-label="카메라 프리셋">
+              <button type="button" class="ctrl-btn active" data-cam="iso" id="cam-iso">3/4</button>
+              <button type="button" class="ctrl-btn" data-cam="front" id="cam-front">정면</button>
+              <button type="button" class="ctrl-btn" data-cam="side" id="cam-side">측면</button>
+              <button type="button" class="ctrl-btn" data-cam="top" id="cam-top">상면</button>
+              <button type="button" class="ctrl-btn" data-cam="reset" id="cam-reset">초기화</button>
+            </div>
 
-    <script async defer src="https://apis.google.com/js/api.js"
-      onload="this.onload=function(){};handleClientLoad()"
-      onreadystatechange="if (this.readyState === 'complete') this.onload()">
-    </script>
-  </body>
+            <div class="ctrl-group anim-bar" id="anim-controls" hidden>
+              <button type="button" class="ctrl-btn active" id="btn-anim-toggle">▶ 재생</button>
+              <select id="anim-clip-select" class="anim-select" aria-label="애니메이션 클립 선택"></select>
+            </div>
+
+            <div class="ctrl-group" role="group" aria-label="렌더링 옵션">
+              <button type="button" class="ctrl-btn active" id="toggle-rotate">자동회전</button>
+              <button type="button" class="ctrl-btn" id="toggle-wireframe">와이어프레임</button>
+              <button type="button" class="ctrl-btn active" id="toggle-grid">바닥 그리드</button>
+              <button type="button" class="ctrl-btn" id="toggle-studio-bg">라이트 스튜디오</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="inspector-panel" id="inspector-panel" aria-label="선택된 모델 정보">
+          <div class="inspector-top">
+            <div class="badge-row" id="inspector-badges"></div>
+            <h2 class="inspector-title" id="inspector-title">모델을 선택하세요</h2>
+            <p class="inspector-subtitle" id="inspector-subtitle"></p>
+            <p class="inspector-desc" id="inspector-desc"></p>
+
+            <div class="spec-grid">
+              <div class="spec-cell">
+                <div class="spec-label">메시(파트)</div>
+                <div class="spec-value" id="spec-meshes">-</div>
+              </div>
+              <div class="spec-cell">
+                <div class="spec-label">삼각형 폴리곤</div>
+                <div class="spec-value" id="spec-tris">-</div>
+              </div>
+              <div class="spec-cell">
+                <div class="spec-label">바운딩 크기 (X×Y×Z)</div>
+                <div class="spec-value" id="spec-bounds">-</div>
+              </div>
+              <div class="spec-cell">
+                <div class="spec-label">웹 모델 용량</div>
+                <div class="spec-value" id="spec-size">-</div>
+              </div>
+            </div>
+
+            <div class="tag-list" id="inspector-tags"></div>
+          </div>
+
+          <div class="inspector-actions">
+            <button type="button" class="btn btn-primary" id="btn-open-live-sim" hidden>
+              <span>라이브 3D 시뮬레이션 체험</span>
+            </button>
+            <div class="inspector-actions-row">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn" id="btn-source-link">원본 보기</a>
+              <a href="#" download class="btn" id="btn-download-glb">모델 다운로드</a>
+            </div>
+            <div class="kbd-hint">
+              <span>단축키: ←/→ 이동 · W 와이어 · R 리셋</span>
+              <span id="inspector-anim-badge"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Filter Bar & Gallery Grid -->
+      <div class="gallery-toolbar">
+        <div class="filter-tabs" id="category-tabs" role="tablist" aria-label="카테고리 필터"></div>
+
+        <div class="toolbar-right">
+          <div class="source-segment" role="group" aria-label="출처 필터">
+            <button type="button" class="source-seg-btn active" data-source="all" id="src-all">전체</button>
+            <button type="button" class="source-seg-btn" data-source="github" id="src-github">GitHub</button>
+            <button type="button" class="source-seg-btn" data-source="gdrive" id="src-gdrive">Drive</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="search-input" class="search-input" placeholder="모델명, 기구, 태그 검색..." aria-label="3D 모델 검색" />
+          </div>
+
+          <select id="sort-select" class="sort-select" aria-label="정렬 기준">
+            <option value="featured">추천순</option>
+            <option value="name">이름순</option>
+            <option value="tris">폴리곤 많은순</option>
+            <option value="size">용량 작은순</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="model-grid" id="model-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Live 3D Simulations Hub View -->
+    <section id="view-sims" class="view-section" hidden>
+      <div class="page-header">
+        <div class="page-header-copy">
+          <h1>라이브 3D 웹 시뮬레이션 허브</h1>
+          <p>GitHub Pages에 배포된 기구학·주행 동역학·분해도 및 3D 레이싱 웹 앱을 페이지 내에서 즉시 체험하거나 전체화면으로 실행할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="sim-grid" id="sim-grid"></div>
+    </section>
+  </main>
+
+  <!-- Live Simulation Modal -->
+  <div class="modal-backdrop" id="sim-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sim-modal-title">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="source-badge github">LIVE SIM</span>
+          <h3 id="sim-modal-title">3D 시뮬레이션</h3>
+        </div>
+        <div class="topbar-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn" id="sim-modal-external">새 탭에서 열기</a>
+          <button type="button" class="btn btn-primary" id="sim-modal-close">닫기</button>
+        </div>
+      </div>
+      <iframe id="sim-modal-iframe" class="modal-iframe" title="라이브 3D 시뮬레이션 미리보기" loading="lazy" allow="fullscreen"></iframe>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>hsh3167/3d-model-showcase</strong> · Three.js WebGL Studio · <span id="footer-updated">동기화 대기</span>
+      </div>
+      <code class="footer-cmd">python3 scripts/sync_models.py --discover</code>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
 </html>

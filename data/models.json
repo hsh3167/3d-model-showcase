@@ -1,0 +1,898 @@
+{
+  "generatedAt": "2026-12-29T01:04:24.267504+00:00",
+  "owner": "hsh3167",
+  "repository": "hsh3167/3d-model-showcase",
+  "models": [
+    {
+      "id": "gh-cruze-r10",
+      "title": "Chevrolet Cruze 1.4T (R10)",
+      "subtitle": "전차량 17개 계통 · 880개 메시 정밀 차량 모델",
+      "category": "automotive",
+      "source": "github",
+      "format": "GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "쉐보레 크루즈 1.4T 전체 차량 R10 최신 개정 모델. 조향·현가·도어·파워트레인 등 17개 계통과 880개 GLB 메시로 구성된 정밀 기계 학습용 3D 모델입니다.",
+      "tags": [
+        "Automotive",
+        "1.4T",
+        "GLB",
+        "Full Vehicle"
+      ],
+      "modelUrl": "https://hsh3167.github.io/cruze-mechanical-lab/cruze-full-r10.glb",
+      "fallbackUrl": "https://raw.githubusercontent.com/hsh3167/cruze-mechanical-lab/main/cruze-full-r10.glb",
+      "thumbnail": "assets/thumbnails/gh-cruze-r10.jpg",
+      "sourceUrl": "https://github.com/hsh3167/cruze-mechanical-lab/blob/main/cruze-full-r10.glb",
+      "liveSimUrl": "https://hsh3167.github.io/cruze-mechanical-lab/",
+      "repo": "cruze-mechanical-lab",
+      "stats": {
+        "meshes": 880,
+        "triangles": 475280,
+        "bounds": [
+          1.949,
+          4.735,
+          1.898
+        ],
+        "animations": [],
+        "fileSizeBytes": 15784496
+      }
+    },
+    {
+      "id": "gh-amr-pro",
+      "title": "AMR 6W Pro Platform",
+      "subtitle": "보기 링크 6륜 자율주행 모바일 로봇 (Rev17f)",
+      "category": "robotics",
+      "source": "github",
+      "format": "GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "build123d 파라메트릭 CAD로 설계한 보기 링크 6륜 AMR 메인(Pro) 플랫폼. 경사 17° 출발, 단차 31 mm, 방지턱 42 mm 주행 동역학 검증을 거친 어셈블리입니다.",
+      "tags": [
+        "AMR",
+        "build123d",
+        "6-Wheel",
+        "Bogie Link"
+      ],
+      "modelUrl": "https://hsh3167.github.io/amr_project/cad-output/amr_current.glb",
+      "fallbackUrl": "https://raw.githubusercontent.com/hsh3167/amr_project/main/cad-output/amr_current.glb",
+      "thumbnail": "assets/thumbnails/gh-amr-pro.jpg",
+      "sourceUrl": "https://github.com/hsh3167/amr_project/blob/main/cad-output/amr_current.glb",
+      "liveSimUrl": "https://hsh3167.github.io/amr_project/",
+      "repo": "amr_project",
+      "stats": {
+        "meshes": 461,
+        "triangles": 831830,
+        "bounds": [
+          0.52,
+          0.68,
+          0.294
+        ],
+        "animations": [],
+        "fileSizeBytes": 21147008
+      }
+    },
+    {
+      "id": "gh-amr-eco-p30",
+      "title": "AMR Eco P30 Platform",
+      "subtitle": "3030 알루미늄 프로파일 경량·저가형 AMR",
+      "category": "robotics",
+      "source": "github",
+      "format": "GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "3030 알루미늄 프로파일 프레임 기반으로 제작 비용과 조립성을 최적화한 Eco 모델(P30-7). 경사·단차·E-stop 주행 시뮬레이션 검증 사양입니다.",
+      "tags": [
+        "AMR",
+        "3030 Profile",
+        "Eco"
+      ],
+      "modelUrl": "https://hsh3167.github.io/amr_project/cad-output/p30/amr_p30.glb",
+      "fallbackUrl": "https://raw.githubusercontent.com/hsh3167/amr_project/main/cad-output/p30/amr_p30.glb",
+      "thumbnail": "assets/thumbnails/gh-amr-eco-p30.jpg",
+      "sourceUrl": "https://github.com/hsh3167/amr_project/blob/main/cad-output/p30/amr_p30.glb",
+      "liveSimUrl": "https://hsh3167.github.io/amr_project/eco.html",
+      "repo": "amr_project",
+      "stats": {
+        "meshes": 597,
+        "triangles": 911996,
+        "bounds": [
+          0.52,
+          0.68,
+          0.293
+        ],
+        "animations": [],
+        "fileSizeBytes": 22933808
+      }
+    },
+    {
+      "id": "gh-amr-conveyor-scissor",
+      "title": "AMR Lifting & Rotating Conveyor",
+      "subtitle": "시저 리프트 + 360° 회전 + 양방향 컨베이어 어셈블리",
+      "category": "robotics",
+      "source": "github",
+      "format": "STEP → GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "ROVER-X 하부 위에 단단 시저 리프트, 360° 회전 모듈, 양방향 벨트 컨베이어(페이로드 50 kg, 작업높이 786~1168 mm)를 통합한 공장용 AMR 전체 어셈블리입니다.",
+      "tags": [
+        "AMR",
+        "Scissor Lift",
+        "Conveyor",
+        "STEP"
+      ],
+      "modelUrl": "models/github/gh-amr-conveyor-scissor.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/gh-amr-conveyor-scissor.jpg",
+      "sourceUrl": "https://github.com/hsh3167/amr_project_lifting_rotating_conveyor/blob/main/cad-output/assembly_raised.step",
+      "liveSimUrl": "https://hsh3167.github.io/amr_project_lifting_rotating_conveyor/",
+      "repo": "amr_project_lifting_rotating_conveyor",
+      "stats": {
+        "meshes": 274,
+        "triangles": 81408,
+        "bounds": [
+          1.08,
+          1.948,
+          0.706
+        ],
+        "animations": [],
+        "fileSizeBytes": 1246240
+      }
+    },
+    {
+      "id": "gh-amr-conveyor-linear",
+      "title": "AMR Central Linear Lift (C0.2-LM)",
+      "subtitle": "중앙 Ø25 볼스크류 + 4코너 2단 HIWIN LM 가이드",
+      "category": "robotics",
+      "source": "github",
+      "format": "STEP → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "중앙 1축 Ø25 볼스크류(750W)와 4코너 2단 HIWIN LM 가이드를 조합해 고강성 수직 승강을 구현한 공장용 리니어 리프트 변형 사양입니다.",
+      "tags": [
+        "Linear Lift",
+        "Ball Screw",
+        "LM Guide",
+        "STEP"
+      ],
+      "modelUrl": "models/github/gh-amr-conveyor-linear.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/gh-amr-conveyor-linear.jpg",
+      "sourceUrl": "https://github.com/hsh3167/amr_project_lifting_rotating_conveyor/blob/main/cad-output/linear_central/assembly_raised.step",
+      "liveSimUrl": "https://hsh3167.github.io/amr_project_lifting_rotating_conveyor/web/factory_linear_central.html",
+      "repo": "amr_project_lifting_rotating_conveyor",
+      "stats": {
+        "meshes": 480,
+        "triangles": 124160,
+        "bounds": [
+          1.08,
+          1.913,
+          0.706
+        ],
+        "animations": [],
+        "fileSizeBytes": 1826812
+      }
+    },
+    {
+      "id": "gh-scara-fivebar",
+      "title": "4-Axis Five-Bar SCARA Robot (V5.9)",
+      "subtitle": "5절 링크 고속 병렬 SCARA + Astra Mini Pro 카메라",
+      "category": "robotics",
+      "source": "github",
+      "format": "STEP → GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "5절 폐루프 링크 구조를 적용해 관성을 줄인 4축 SCARA 로봇 어셈블리. Orbbec Astra Mini Pro RGB-D 비전 마운트까지 반영된 V5.9 기준 모델입니다.",
+      "tags": [
+        "SCARA",
+        "5-Bar Link",
+        "4-Axis",
+        "STEP"
+      ],
+      "modelUrl": "models/github/gh-scara-fivebar.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/gh-scara-fivebar.jpg",
+      "sourceUrl": "https://github.com/hsh3167/ROBOT-AMR-4-AXIS/blob/main/out/fivebar/fivebar_scara_assembly.step",
+      "liveSimUrl": "https://hsh3167.github.io/ROBOT-AMR-4-AXIS/sim/v59.html",
+      "repo": "ROBOT-AMR-4-AXIS",
+      "stats": {
+        "meshes": 252,
+        "triangles": 146634,
+        "bounds": [
+          0.462,
+          0.387,
+          0.529
+        ],
+        "animations": [],
+        "fileSizeBytes": 3483680
+      }
+    },
+    {
+      "id": "gh-scara-serial",
+      "title": "4-Axis Serial SCARA Robot",
+      "subtitle": "직렬 4축 SCARA 기구 어셈블리",
+      "category": "robotics",
+      "source": "github",
+      "format": "STEP → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "5절 병렬형과 작업영역·강성을 비교 설계한 직렬 4축 SCARA 로봇 CAD 어셈블리입니다.",
+      "tags": [
+        "SCARA",
+        "Serial Arm",
+        "4-Axis",
+        "STEP"
+      ],
+      "modelUrl": "models/github/gh-scara-serial.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/gh-scara-serial.jpg",
+      "sourceUrl": "https://github.com/hsh3167/ROBOT-AMR-4-AXIS/blob/main/out/serial/serial_scara_assembly.step",
+      "liveSimUrl": "https://hsh3167.github.io/ROBOT-AMR-4-AXIS/",
+      "repo": "ROBOT-AMR-4-AXIS",
+      "stats": {
+        "meshes": 245,
+        "triangles": 139876,
+        "bounds": [
+          0.43,
+          0.36,
+          0.537
+        ],
+        "animations": [],
+        "fileSizeBytes": 3489672
+      }
+    },
+    {
+      "id": "drive-amr-s11-lift",
+      "title": "AMR S11 Integrated Lift (60mm)",
+      "subtitle": "브레이크리스 스크류 기반 저상형 리프트 어셈블리",
+      "category": "robotics",
+      "source": "gdrive",
+      "format": "STEP → GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "Google Drive `amr_lift` 프로젝트의 S11 통합 리프트 모듈(60 mm 상승 상태). 판금 캠·캐리어·상부 데크를 저상 프로파일로 통합한 기구설계 CAD입니다.",
+      "tags": [
+        "AMR Lift",
+        "Cam Mechanism",
+        "Sheet Metal",
+        "Drive"
+      ],
+      "modelUrl": "models/drive/drive-amr-s11-lift.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/drive-amr-s11-lift.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/164fJgLdRz037xui-eUbEJlo-PM-5qDWX/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 205,
+        "triangles": 105620,
+        "bounds": [
+          0.6,
+          0.168,
+          0.42
+        ],
+        "animations": [],
+        "fileSizeBytes": 2844992
+      }
+    },
+    {
+      "id": "hm05-ballista",
+      "title": "HM05 · Torsion Ballista",
+      "subtitle": "중세 비틀림 스프링 공성 노포 메커니즘",
+      "category": "historical",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "Mechanomancer Historical Mechanics 시리즈 HM05. 꼬임 다발(torsion skein), 청동 스프링 시트, 철제 밴드, 트리거 래치까지 상세 구현한 고대·중세 발리스타입니다.",
+      "tags": [
+        "Mechanomancer",
+        "Historical",
+        "Blender",
+        "Torsion"
+      ],
+      "modelUrl": "models/drive/hm05-ballista.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/hm05-ballista.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1naT5xACIUCz59Ch4NFyO5NDz88avCFrT/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 122,
+        "triangles": 34826,
+        "bounds": [
+          4.477,
+          5.68,
+          3.71
+        ],
+        "animations": [
+          "Camera.001Action",
+          "CameraAction",
+          "Illustrative projectileAction",
+          "Key.001Action",
+          "Key.002Action",
+          "Key.003Action",
+          "KeyAction",
+          "Moving carriageAction",
+          "Pawl pivotAction",
+          "Pivot arm LAction",
+          "Pivot arm RAction",
+          "Release claw hingeAction"
+        ],
+        "fileSizeBytes": 8555600
+      }
+    },
+    {
+      "id": "hm01-trebuchet",
+      "title": "HM01 · Counterweight Trebuchet",
+      "subtitle": "중력 균형추 투석기 (V2)",
+      "category": "historical",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "Mechanomancer HM01 투석기 V2 모델. 균형추 박스, 장대 레버, 슬링 릴리즈 핀과 목재 트러스 프레임의 역학적 구조를 정밀하게 모델링했습니다.",
+      "tags": [
+        "Mechanomancer",
+        "Historical",
+        "Trebuchet",
+        "Blender"
+      ],
+      "modelUrl": "models/drive/hm01-trebuchet.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/hm01-trebuchet.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/10QjoohOH_0Qcfzrmf8qek2VgZCvN39X-/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 183,
+        "triangles": 207958,
+        "bounds": [
+          12.045,
+          5.114,
+          85.925
+        ],
+        "animations": [],
+        "fileSizeBytes": 6269188
+      }
+    },
+    {
+      "id": "hm02-drawbridge",
+      "title": "HM02 · Castle Drawbridge",
+      "subtitle": "성문 도개교 체인·도르래 권양 기구 (V3)",
+      "category": "historical",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "Mechanomancer HM02 성문 도개교 V3 모델. 성벽 아치, 힌지 브리지 데크, 견인 체인 및 밸런스 기구를 표현한 중세 건축 메커니즘입니다.",
+      "tags": [
+        "Mechanomancer",
+        "Historical",
+        "Drawbridge",
+        "Blender"
+      ],
+      "modelUrl": "models/drive/hm02-drawbridge.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/hm02-drawbridge.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1Kz1pkfeYNBPKVpcVynzu2ndcUU-nYyoV/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 225,
+        "triangles": 198384,
+        "bounds": [
+          10.384,
+          8.274,
+          100.352
+        ],
+        "animations": [],
+        "fileSizeBytes": 6024272
+      }
+    },
+    {
+      "id": "hm02-windlass",
+      "title": "HM02 · Medieval Windlass",
+      "subtitle": "래칫·폴 기반 수동 권양기 (V5)",
+      "category": "historical",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "Mechanomancer HM02 권양기 V5 모델. 목재 드럼, 핸드 스포크, 역회전 방지 래칫 기어와 폴(pawl)의 맞물림을 구현한 중세 권양 메커니즘입니다.",
+      "tags": [
+        "Mechanomancer",
+        "Historical",
+        "Windlass",
+        "Ratchet"
+      ],
+      "modelUrl": "models/drive/hm02-windlass.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/hm02-windlass.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1NDq72ePXirx7rPUTKcZxRqPTkitjFhVg/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 753,
+        "triangles": 221886,
+        "bounds": [
+          10.38,
+          8.274,
+          98.229
+        ],
+        "animations": [],
+        "fileSizeBytes": 6567516
+      }
+    },
+    {
+      "id": "hm03-battering-ram",
+      "title": "HM03 · Covered Battering Ram",
+      "subtitle": "진자 현수식 이동형 공성추",
+      "category": "historical",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "Mechanomancer HM03 공성추 모델. 방호 지붕 구조체 내부에 체인으로 현수된 충격 보(ram)와 바퀴 차대의 진자 운동 구조를 모델링했습니다.",
+      "tags": [
+        "Mechanomancer",
+        "Historical",
+        "Siege",
+        "Blender"
+      ],
+      "modelUrl": "models/drive/hm03-battering-ram.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/hm03-battering-ram.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1enp-2MQTovGynAW4PfC9V3aHhq1rxw4b/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 223,
+        "triangles": 87324,
+        "bounds": [
+          8.05,
+          18.533,
+          6.58
+        ],
+        "animations": [],
+        "fileSizeBytes": 5149284
+      }
+    },
+    {
+      "id": "hm04-medieval-sword",
+      "title": "HM04 · Medieval Longsword",
+      "subtitle": "크로스가드·풀러·폼멜 구조 장검",
+      "category": "historical",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "Mechanomancer HM04 중세 장검 V1 모델. 블레이드 풀러, 크로스가드, 가죽 그립 및 무게중심 밸런스용 폼멜 디테일을 제작했습니다.",
+      "tags": [
+        "Mechanomancer",
+        "Historical",
+        "Sword",
+        "Blender"
+      ],
+      "modelUrl": "models/drive/hm04-medieval-sword.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/hm04-medieval-sword.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1Hs75_wS5oZejDIa1R6AjpgFZpp7GqPOj/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 988,
+        "triangles": 131716,
+        "bounds": [
+          55.98,
+          55.98,
+          30.455
+        ],
+        "animations": [
+          "Arm.001Action",
+          "ArmAction",
+          "Bellows.001Action",
+          "BellowsAction",
+          "Blacksmith tongsAction",
+          "Bound gripAction",
+          "BurnisherAction",
+          "Elbow.001Action",
+          "ElbowAction",
+          "Fire.001Action",
+          "Fire.002Action",
+          "Fire.003Action"
+        ],
+        "fileSizeBytes": 8664160
+      }
+    },
+    {
+      "id": "rm09-typewriter",
+      "title": "RM09 · Mechanical Typewriter",
+      "subtitle": "키 레버·링크·활자봉 기계식 타자기",
+      "category": "retro",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "Mechanomancer Retro Mechanics 시리즈 RM09. 키 입력이 다단 링키지를 거쳐 활자봉(typebar)을 타격하고 캐리지를 이송하는 기계식 타자기 단면 모델입니다.",
+      "tags": [
+        "Mechanomancer",
+        "Retro",
+        "Typewriter",
+        "Linkage"
+      ],
+      "modelUrl": "models/drive/rm09-typewriter.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/rm09-typewriter.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1AH_pAjYpM1pq397Gwd7b2Aqc14DzFZL0/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 818,
+        "triangles": 324156,
+        "bounds": [
+          370.0,
+          296.5,
+          281.0
+        ],
+        "animations": [],
+        "fileSizeBytes": 16336520
+      }
+    },
+    {
+      "id": "rm08-film-camera",
+      "title": "RM08 · 35mm Film Camera",
+      "subtitle": "기계식 셔터·필름 이송 스프로킷 카메라",
+      "category": "retro",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": true,
+      "year": "2026",
+      "description": "Mechanomancer RM08 필름 카메라. 와인딩 레버, 스프로킷 기어열, 셔터 커튼 및 렌즈 배럴 내부 기구를 시각화한 레트로 광학·기계 모델입니다.",
+      "tags": [
+        "Mechanomancer",
+        "Retro",
+        "Film Camera",
+        "Optics"
+      ],
+      "modelUrl": "models/drive/rm08-film-camera.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/rm08-film-camera.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1Vc2Jw8PmE82gm3Nzs8NjUfALobZUcfSf/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 1007,
+        "triangles": 197308,
+        "bounds": [
+          156.729,
+          102.9,
+          84.0
+        ],
+        "animations": [],
+        "fileSizeBytes": 11109236
+      }
+    },
+    {
+      "id": "rm07-hdd",
+      "title": "RM07 · Hard Disk Drive (HDD)",
+      "subtitle": "보이스 코일 액추에이터·스핀들 플래터 단면",
+      "category": "retro",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "Mechanomancer RM07 하드디스크 드라이브. 고속 회전 플래터, 스핀들 모터, 네오디뮴 보이스 코일 액추에이터 암과 읽기/쓰기 헤드를 정밀 재현했습니다.",
+      "tags": [
+        "Mechanomancer",
+        "Retro",
+        "HDD",
+        "Actuator"
+      ],
+      "modelUrl": "models/drive/rm07-hdd.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/rm07-hdd.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1UpuV08eW05IuyxWQ2U-tS3mrb-Oca75j/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 563,
+        "triangles": 62766,
+        "bounds": [
+          769.35,
+          143.5,
+          31.75
+        ],
+        "animations": [
+          "Barcode.001Action",
+          "Barcode.002Action",
+          "Barcode.003Action",
+          "Barcode.004Action",
+          "Barcode.005Action",
+          "Barcode.006Action",
+          "Barcode.007Action",
+          "Barcode.008Action",
+          "Barcode.009Action",
+          "Barcode.010Action",
+          "Barcode.011Action",
+          "Barcode.012Action"
+        ],
+        "fileSizeBytes": 4270888
+      }
+    },
+    {
+      "id": "rm06-vhs-loader",
+      "title": "RM06 · VHS Tape Loader",
+      "subtitle": "M-로딩 가이드·헬리컬 스캔 헤드 드럼",
+      "category": "retro",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "Mechanomancer RM06 VHS 테이프 로더. 카세트에서 자기 테이프를 인출해 경사진 헤드 드럼에 감아주는 M-로딩 가이드 레일과 핀치 롤러 메커니즘입니다.",
+      "tags": [
+        "Mechanomancer",
+        "Retro",
+        "VHS",
+        "Tape Mechanism"
+      ],
+      "modelUrl": "models/drive/rm06-vhs-loader.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/rm06-vhs-loader.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1krhZRhACs9d-SNiVFKeoyN04JTjGnrX8/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 857,
+        "triangles": 350604,
+        "bounds": [
+          304.0,
+          254.63,
+          96.32
+        ],
+        "animations": [],
+        "fileSizeBytes": 15732276
+      }
+    },
+    {
+      "id": "rm05-floppy-disk",
+      "title": "RM05 · 3.5\" Floppy Disk Drive",
+      "subtitle": "셔터 개폐·스텝퍼 리드스크류 헤드 이송 기구",
+      "category": "retro",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "Mechanomancer RM05 3.5인치 플로피 디스크 드라이브. 금속 셔터 슬라이드, 디스크 척, 스텝퍼 리드스크류 기반 자기 헤드 이송 장치를 구현했습니다.",
+      "tags": [
+        "Mechanomancer",
+        "Retro",
+        "Floppy",
+        "Lead Screw"
+      ],
+      "modelUrl": "models/drive/rm05-floppy-disk.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/rm05-floppy-disk.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1eKMxBr5TJfLpOCKMmn72FRxs7LDvvbOq/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 606,
+        "triangles": 135448,
+        "bounds": [
+          119.287,
+          141.25,
+          30.35
+        ],
+        "animations": [
+          "01 | ChassisAction",
+          "02 | ShieldAction",
+          "03 | CartridgeAction",
+          "04 | Blue shellAction",
+          "05 | Steel shutterAction",
+          "06 | MediaAction",
+          "07 | Spindle rotorAction",
+          "08 | Spindle motorAction",
+          "09 | OpenerAction",
+          "10 | Lowering cradleAction",
+          "11 | DetectorAction",
+          "12 | PlungerAction"
+        ],
+        "fileSizeBytes": 7115628
+      }
+    },
+    {
+      "id": "rm04-arcade",
+      "title": "RM04 · Arcade Joystick & Coin Mech",
+      "subtitle": "마이크로스위치 조이스틱·동전 선별 기구",
+      "category": "retro",
+      "source": "gdrive",
+      "format": "BLEND → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "Mechanomancer RM04 아케이드 캐비닛 메커니즘. 4방향 마이크로스위치 액추에이터와 레트로 아케이드 제어부 구조를 모델링했습니다.",
+      "tags": [
+        "Mechanomancer",
+        "Retro",
+        "Arcade",
+        "Switch"
+      ],
+      "modelUrl": "models/drive/rm04-arcade.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/rm04-arcade.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1AHDSFIpOpQomi6kLULfy8j5wGuqF5x0n/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 403,
+        "triangles": 253482,
+        "bounds": [
+          139.0,
+          152.0,
+          25.55
+        ],
+        "animations": [],
+        "fileSizeBytes": 10473600
+      }
+    },
+    {
+      "id": "drive-ec90-motor",
+      "title": "EC90 Flat 360W BLDC Motor",
+      "subtitle": "고토크 플랫 브러시리스 구동 모터 (V2)",
+      "category": "components",
+      "source": "gdrive",
+      "format": "STEP → GLB",
+      "featured": false,
+      "year": "2026",
+      "description": "AMR 및 로봇 관절 구동용 EC90 Flat 360W 브러시리스 모터 STEP CAD 모델(V2). 하우징 마운팅 홀과 축 치수 검토용 3D 자산입니다.",
+      "tags": [
+        "BLDC Motor",
+        "Actuator",
+        "STEP",
+        "Drive"
+      ],
+      "modelUrl": "models/drive/drive-ec90-motor.glb",
+      "fallbackUrl": null,
+      "thumbnail": "assets/thumbnails/drive-ec90-motor.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1CeqFL3bUypvgQ5WjcnJnmgbVpGRRvTNj/view",
+      "liveSimUrl": null,
+      "repo": null,
+      "stats": {
+        "meshes": 1,
+        "triangles": 33784,
+        "bounds": [
+          0.065,
+          0.09,
+          0.388
+        ],
+        "animations": [],
+        "fileSizeBytes": 736888
+      }
+    },
+    {
+      "id": "gh-sick-lidar",
+      "title": "SICK TiM 5xx 2D LiDAR",
+      "subtitle": "자율주행 장애물 감지용 2D 레이저 스캐너",
+      "category": "components",
+      "source": "github",
+      "format": "STL",
+      "featured": false,
+      "year": "2026",
+      "description": "AMR 전방/후방 장애물 회피 및 SLAM 매핑에 배치되는 SICK TiM 5xx 2D LiDAR 센서 3D 메쉬 모델입니다.",
+      "tags": [
+        "LiDAR",
+        "Sensor",
+        "AMR",
+        "STL"
+      ],
+      "modelUrl": "https://hsh3167.github.io/amr_project/web/vendor/sick/sick_tim_5xx.stl",
+      "fallbackUrl": "https://raw.githubusercontent.com/hsh3167/amr_project/main/web/vendor/sick/sick_tim_5xx.stl",
+      "thumbnail": "assets/thumbnails/gh-sick-lidar.jpg",
+      "sourceUrl": "https://github.com/hsh3167/amr_project/blob/main/web/vendor/sick/sick_tim_5xx.stl",
+      "liveSimUrl": null,
+      "repo": "amr_project",
+      "stats": {
+        "meshes": 1,
+        "triangles": 1979,
+        "bounds": [
+          0.076,
+          0.061,
+          0.086
+        ],
+        "animations": [],
+        "fileSizeBytes": 99034
+      }
+    }
+  ],
+  "simulations": [
+    {
+      "id": "sim-cruze",
+      "title": "Cruze 1.4T Mechanical Lab",
+      "category": "automotive",
+      "repo": "cruze-mechanical-lab",
+      "url": "https://hsh3167.github.io/cruze-mechanical-lab/",
+      "repoUrl": "https://github.com/hsh3167/cruze-mechanical-lab",
+      "description": "크루즈 1.4T 전차량 분해·조향·현가·도어 및 V2 엔진 학습을 통합한 인터랙티브 3D 웹 플랫폼.",
+      "thumbnail": "assets/thumbnails/gh-cruze-r10.jpg",
+      "tags": [
+        "17 Systems",
+        "880 Meshes",
+        "Motion Audit"
+      ]
+    },
+    {
+      "id": "sim-amr-pro",
+      "title": "AMR 6W Dynamics Simulator",
+      "category": "robotics",
+      "repo": "amr_project",
+      "url": "https://hsh3167.github.io/amr_project/",
+      "repoUrl": "https://github.com/hsh3167/amr_project",
+      "description": "Pro/Eco 6륜 AMR의 경사·단차·방지턱·E-stop 주행 동역학 실시간 3D 시뮬레이터 및 MP4/WebM 녹화.",
+      "thumbnail": "assets/thumbnails/gh-amr-pro.jpg",
+      "tags": [
+        "Pro / Eco",
+        "Dynamics",
+        "build123d"
+      ]
+    },
+    {
+      "id": "sim-amr-conveyor",
+      "title": "ROVER-X Lifting & Conveyor Studio",
+      "category": "robotics",
+      "repo": "amr_project_lifting_rotating_conveyor",
+      "url": "https://hsh3167.github.io/amr_project_lifting_rotating_conveyor/",
+      "repoUrl": "https://github.com/hsh3167/amr_project_lifting_rotating_conveyor",
+      "description": "공장용 시저·중앙 리니어 LM·식당용 변형과 분해도(Exploded View)를 인터랙티브하게 전환하는 3D 웹 뷰어.",
+      "thumbnail": "assets/thumbnails/gh-amr-conveyor-scissor.jpg",
+      "tags": [
+        "Factory",
+        "Exploded View",
+        "360° Rotate"
+      ]
+    },
+    {
+      "id": "sim-scara",
+      "title": "4-Axis Five-Bar SCARA V5.9",
+      "category": "robotics",
+      "repo": "ROBOT-AMR-4-AXIS",
+      "url": "https://hsh3167.github.io/ROBOT-AMR-4-AXIS/sim/v59.html",
+      "repoUrl": "https://github.com/hsh3167/ROBOT-AMR-4-AXIS",
+      "description": "5절 링크 SCARA 로봇 기구학 제어, 작업영역 시각화 및 Astra Mini Pro RGB-D 시야각 시뮬레이션.",
+      "thumbnail": "assets/thumbnails/gh-scara-fivebar.jpg",
+      "tags": [
+        "Kinematics",
+        "RGB-D FOV",
+        "V5.9"
+      ]
+    },
+    {
+      "id": "sim-f1",
+      "title": "APEX FORMULA · MONZA 2026",
+      "category": "automotive",
+      "repo": "f1_racing_game-3d-",
+      "url": "https://hsh3167.github.io/f1_racing_game-3d-/",
+      "repoUrl": "https://github.com/hsh3167/f1_racing_game-3d-",
+      "description": "11개 팀 3D 포뮬러 머신 쇼룸 및 몬자 서킷 WebGL 2 주행 시뮬레이션.",
+      "thumbnail": "assets/thumbnails/gh-cruze-r10.jpg",
+      "tags": [
+        "WebGL 2",
+        "11 Teams",
+        "3D Racing"
+      ]
+    },
+    {
+      "id": "sim-kart",
+      "title": "Super Kart Grand Prix V5.0",
+      "category": "automotive",
+      "repo": "CART_RACING",
+      "url": "https://hsh3167.github.io/CART_RACING/",
+      "repoUrl": "https://github.com/hsh3167/CART_RACING",
+      "description": "PBR 텍스처, HDRI IBL, UnrealBloomPass가 적용된 9코스 3D 카트 레이싱 시뮬레이션.",
+      "thumbnail": "assets/thumbnails/gh-amr-eco-p30.jpg",
+      "tags": [
+        "PBR + HDRI",
+        "Bloom",
+        "9 Courses"
+      ]
+    }
+  ]
+}
