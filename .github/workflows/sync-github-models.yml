@@ -1,0 +1,93 @@
+name: Sync GitHub 3D Models
+
+on:
+  schedule:
+    # Runs daily at 04:00 KST (19:00 UTC)
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: '변경 여부와 상관없이 모든 GitHub 3D 모델·썸네일 강제 재빌드'
+        required: false
+        default: false
+        type: boolean
+      only_models:
+        description: '특정 모델 ID만 재빌드 (공백 구분, 예: gh-friday-rev-l gh-scara-fivebar)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-github-models
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout showcase repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check upstream GitHub repositories for new commits
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/sync_models.py --github-only --check-changes
+          if [ "${{ inputs.force_rebuild }}" = "true" ] || [ -n "${{ inputs.only_models }}" ]; then
+            echo "needs_sync=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Blender and STEP-to-GLB converters
+        if: steps.check.outputs.needs_sync == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends blender python3-numpy python3-pil
+          pip install -q trimesh cascadio numpy
+
+      - name: Sync & convert updated GitHub 3D models
+        if: steps.check.outputs.needs_sync == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS="--github-only"
+          if [ -n "${{ inputs.only_models }}" ]; then
+            ARGS="$ARGS --force --only ${{ inputs.only_models }}"
+          elif [ "${{ inputs.force_rebuild }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          else
+            ARGS="$ARGS --changed-only"
+          fi
+          python3 -u scripts/sync_models.py $ARGS
+
+      - name: Commit & push updated models to master
+        if: steps.check.outputs.needs_sync == 'true'
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No file changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/models.json data/sync-state.json models/github/ assets/thumbnails/
+          CHANGED="${{ steps.check.outputs.changed_repos }}"
+          if [ -z "$CHANGED" ]; then
+            CHANGED="manual-rebuild"
+          fi
+          git commit -m "chore: auto-sync GitHub 3D models ($CHANGED)"
+          git push origin HEAD:master

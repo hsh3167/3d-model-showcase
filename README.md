@@ -39,15 +39,28 @@ GitHub 저장소와 Google Drive에 흩어져 있는 3D CAD, 로봇/AMR 어셈�
 ├── assets/
 │   └── thumbnails/                     # Blender Cycles로 렌더링된 16:10 스튜디오 썸네일
 ├── vendor/three/                       # 오프라인/안정성 보장용 로컬 Three.js r170 ESM
-└── scripts/
+├── scripts/
     ├── sources.json                    # GitHub/Drive 모델 및 시뮬레이션 소스 목록
     ├── sync_models.py                  # 수집 · 변환 · 썸네일 · 카탈로그 생성 CLI
+    ├── export_friday_glb.py            # FRIDAY(holiday) 절차적 JS → GLB 추출기
     └── blender_export_and_thumb.py     # Blender 헤드리스 .blend→.glb & 썸네일 렌더러
+└── .github/workflows/
+    └── sync-github-models.yml          # 매일 04:00 KST / 수동 1클릭 GitHub 자동 동기화
 ```
 
 ---
 
-## 새 3D 모델 동기화 및 추가 방법
+## 자동 동기화 (GitHub Actions)
+
+이 저장소에는 [`.github/workflows/sync-github-models.yml`](.github/workflows/sync-github-models.yml) 워크플로우가 포함되어 있습니다.
+
+- **정기 실행**: 매일 새벽 **04:00 KST (19:00 UTC)** 자동 실행
+- **수동 1클릭 실행**: GitHub 저장소의 **Actions → Sync GitHub 3D Models → Run workflow** 버튼으로 즉시 실행 (`force_rebuild` 또는 특정 모델 ID 지정 가능)
+- **스마트 변경 감지**: `data/sync-state.json`에 기록된 각 GitHub 저장소(`holiday`, `ROBOT-AMR-4-AXIS`, `amr_project`, `amr_project_lifting_rotating_conveyor`, `cruze-mechanical-lab`)의 최신 커밋 SHA를 비교해 **실제로 변경된 저장소의 모델만** `.glb` 재변환·썸네일 갱신 후 `master`에 자동 커밋·배포합니다. 변경이 없으면 수 초 만에 종료됩니다.
+
+---
+
+## 새 3D 모델 수동 동기화 및 추가 방법
 
 ### 1. 사전 도구 (변환 시에만 필요)
 - `gh` (GitHub CLI), `gdrive` (Google Drive CLI)
@@ -65,6 +78,7 @@ python3 scripts/sync_models.py --discover
 ```bash
 python3 scripts/sync_models.py
 ```
+- GitHub 변경분만 동기화: `python3 scripts/sync_models.py --github-only --changed-only`
 - 특정 모델만 다시 빌드: `python3 scripts/sync_models.py --only hm05-ballista --force`
 - 전체 강제 재빌드: `python3 scripts/sync_models.py --force`
 
