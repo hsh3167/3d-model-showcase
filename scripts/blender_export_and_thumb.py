@@ -209,16 +209,22 @@ def render_thumbnail(out_thumb, stats, samples):
     add_area_light("StudioRim", (-0.8, 2.5, 1.9), 130.0, (1.0, 0.90, 0.76), 1.3)
 
     cam_data = bpy.data.cameras.new("StudioCam")
-    cam_data.lens = 46
+    bounds = stats["bounds"]
+    is_tall = bounds[2] > max(bounds[0], bounds[1], 0.001) * 1.45
+    cam_data.lens = 42 if is_tall else 46
     cam_data.clip_start = max(0.001, radius * 0.005)
     cam_data.clip_end = max(1000.0, radius * 50.0)
     cam_obj = bpy.data.objects.new("StudioCam", cam_data)
     scene.collection.objects.link(cam_obj)
     scene.camera = cam_obj
 
-    # 3/4 hero angle with generous studio padding
-    cam_dir = Vector((1.95, -2.35, 1.28)).normalized()
-    dist = radius * 3.15
+    # 3/4 hero angle with generous studio padding (extra headroom for tall silhouettes)
+    if is_tall:
+        cam_dir = Vector((1.85, -2.45, 0.65)).normalized()
+        dist = radius * 3.85
+    else:
+        cam_dir = Vector((1.95, -2.35, 1.28)).normalized()
+        dist = radius * 3.15
     cam_obj.location = center + cam_dir * dist
     cam_obj.rotation_euler = (center - cam_obj.location).to_track_quat("-Z", "Y").to_euler()
 

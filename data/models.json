@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T02:24:22.753272+00:00",
+  "generatedAt": "2026-12-29T04:26:42.516553+00:00",
   "owner": "hsh3167",
   "repository": "hsh3167/3d-model-showcase",
   "models": [
@@ -44,7 +44,6 @@
       "subtitle": "유압 굽힘 + 전동 벌림 하이브리드 로봇 핸드 모듈",
       "category": "robotics",
       "source": "github",
-      "repo": "holiday",
       "format": "JS → GLB",
       "featured": true,
       "year": "2026",
@@ -55,11 +54,12 @@
         "20-DOF",
         "Hybrid Actuator"
       ],
-      "liveSimUrl": "https://hsh3167.github.io/holiday/dist/",
-      "sourceUrl": "https://github.com/hsh3167/holiday/blob/main/dist/hand-geometry.js",
       "modelUrl": "models/github/gh-friday-hand.glb",
       "fallbackUrl": null,
       "thumbnail": "assets/thumbnails/gh-friday-hand.jpg",
+      "sourceUrl": "https://github.com/hsh3167/holiday/blob/main/dist/hand-geometry.js",
+      "liveSimUrl": "https://hsh3167.github.io/holiday/dist/",
+      "repo": "holiday",
       "stats": {
         "meshes": 186,
         "triangles": 33544,
